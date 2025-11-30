@@ -1,0 +1,62 @@
+{
+  "name": "c4",
+  "displayName": "C4 Config Language Server",
+  "description": "Language server support for configuration files with schema validation",
+  "version": "0.0.1",
+  "publisher": "c4",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:toml",
+    "workspaceContains:**/*.yaml",
+    "workspaceContains:**/*.yml",
+    "workspaceContains:**/*.toml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "type": "object",
+      "title": "C4",
+      "properties": {
+        "c4.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the c4 LSP server binary. If empty, uses the bundled server."
+        },
+        "c4.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces the communication between VS Code and the language server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  }
+}

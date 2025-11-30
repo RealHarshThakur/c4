@@ -1,0 +1,28 @@
+{
+  "name": "c4-app",
+  "environment": "production",
+  "version": "v1.0.0",
+  "server": {
+    "host": "api.example.com",
+    "port": 8443,
+    "tls": {
+      "enabled": true,
+      "cert_path": "/etc/ssl/certs/server.crt",
+      "key_path": "/etc/ssl/private/server.key"
+    }
+  },
+  "database": {
+    "host": "postgres.example.com",
+    "port": 5432,
+    "database": "c4_db",
+    "user": "dbadmin",
+    "password": "secure_password_123",
+    "max_conns": 25,
+    "ssl": true
+  },
+  "features": {
+    "analytics": true,
+    "caching": true,
+    "logging": true
+  }
+}
